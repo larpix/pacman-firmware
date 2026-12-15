@@ -1,0 +1,3 @@
+[submodule "ip/dune-timing-firmware"]
+	path = ip/dune-timing-firmware
+	url = https://gitlab.cern.ch/dune-daq/timing/dune-timing-firmware.git

@@ -4,7 +4,7 @@
 set origin_dir [file dirname [info script]]/..
 
 # path and filename of the generated package
-set outfile "gen/hdl/version_info_pkg.vhd"
+set outfile [file join $origin_dir gen hdl version_info_pkg.vhd]
 
 # current time:
 set now [clock seconds]
@@ -13,7 +13,7 @@ puts "INFO: Current Unix timestamp (SYNTHESIS_DATE): $now"
 # Get git hash (full 64-bit value) as 7-char short hash, pad to 8 chars if needed
 set git_hash "nogit__"  ;# default 8 chars
 catch {
-    set raw_hash [exec git rev-parse --short HEAD]
+    set raw_hash [exec git -C $origin_dir rev-parse --short HEAD]
     puts "INFO: Raw Git hash from repo: $raw_hash"
     set git_hash [string range "$raw_hash        " 0 7]
     append git_hash "_"
